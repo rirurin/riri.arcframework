@@ -81,42 +81,42 @@ jobs:
     - name: (P3R) Upload GitHub Release Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: GitHub Release # Artifact name
+        name: ${{ '[Persona 3 Reload] GitHub Release' }}
         path: | # A file, directory or wildcard pattern that describes what to upload
           ${{ env.PUBLISH_BASE }}/${{ env.P3R_PATH }}/${{ env.PUBLISH_GITHUB_PATH }}/*
 
     - name: (P3R) Upload GameBanana Release Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: GameBanana Release # Artifact name
+        name: ${{ '[Persona 3 Reload] GameBanana Release' }}
         path: | # A file, directory or wildcard pattern that describes what to upload
           ${{ env.PUBLISH_BASE }}/${{ env.P3R_PATH }}/${{ env.PUBLISH_GAMEBANANA_PATH }}/*
 
     - name: (P3R) Upload NuGet Release Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: NuGet Release # Artifact name
+        name: ${{ '[Persona 3 Reload] NuGet Release' }}
         path: | # A file, directory or wildcard pattern that describes what to upload
           ${{ env.PUBLISH_BASE }}/${{ env.P3R_PATH }}/${{ env.PUBLISH_NUGET_PATH }}/*
 
     - name: (P3R Test) Upload GitHub Release Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: GitHub Release # Artifact name
+        name: ${{ '[Persona 3 Reload - Test] GitHub Release' }}
         path: | # A file, directory or wildcard pattern that describes what to upload
           ${{ env.PUBLISH_BASE }}/${{ env.P3R_PATH }}Test/${{ env.PUBLISH_GITHUB_PATH }}/*
 
     - name: (P3R Test) Upload GameBanana Release Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: GameBanana Release # Artifact name
+        name: ${{ '[Persona 3 Reload - Test] GameBanana Release' }}
         path: | # A file, directory or wildcard pattern that describes what to upload
           ${{ env.PUBLISH_BASE }}/${{ env.P3R_PATH }}Test/${{ env.PUBLISH_GAMEBANANA_PATH }}/*
 
     - name: (P3R Test) Upload NuGet Release Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: NuGet Release # Artifact name
+        name: ${{ '[Persona 3 Reload - Test] NuGet Release' }}
         path: | # A file, directory or wildcard pattern that describes what to upload
           ${{ env.PUBLISH_BASE }}/${{ env.P3R_PATH }}Test/${{ env.PUBLISH_NUGET_PATH }}/*
 
