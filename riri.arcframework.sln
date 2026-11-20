@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "p3rpc.arcframework", "p3rpc.arcframework\p3rpc.arcframework.csproj", "{81FC5EEE-22DC-4F42-8A03-A8BEF3D05E6D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "p3rpc.arcframework.testmod", "p3rpc.arcframework.testmod\p3rpc.arcframework.testmod.csproj", "{7DF97DFF-A780-4555-92CE-5B3060436E5E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "riri.arcframework.Interfaces", "riri.arcframework.Interfaces\riri.arcframework.Interfaces.csproj", "{0AD8151B-37FB-42FE-891F-0C456EE59313}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{81FC5EEE-22DC-4F42-8A03-A8BEF3D05E6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81FC5EEE-22DC-4F42-8A03-A8BEF3D05E6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81FC5EEE-22DC-4F42-8A03-A8BEF3D05E6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81FC5EEE-22DC-4F42-8A03-A8BEF3D05E6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DF97DFF-A780-4555-92CE-5B3060436E5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DF97DFF-A780-4555-92CE-5B3060436E5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DF97DFF-A780-4555-92CE-5B3060436E5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DF97DFF-A780-4555-92CE-5B3060436E5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0AD8151B-37FB-42FE-891F-0C456EE59313}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0AD8151B-37FB-42FE-891F-0C456EE59313}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0AD8151B-37FB-42FE-891F-0C456EE59313}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0AD8151B-37FB-42FE-891F-0C456EE59313}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
