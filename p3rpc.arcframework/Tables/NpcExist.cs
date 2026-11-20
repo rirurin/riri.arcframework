@@ -16,8 +16,8 @@ public class NpcExistFactory : BaseArcTableFactory<NpcExist>
             DisableBitflag0 = reader.ReadFbdString(buf),
             DisableBitflag1 = reader.ReadFbdString(buf),
             DisableBitflag2 = reader.ReadFbdString(buf),
-            AvailableOnDay0 = reader.ReadBoolArray(buf),
-            AvailableOnDay1 = reader.ReadBoolArray(buf)
+            AvailableOnDay = reader.ReadBoolArray(buf),
+            AvailableOnNight = reader.ReadBoolArray(buf)
         };
     }
 }
@@ -32,8 +32,8 @@ public class NpcExist : BaseArcTableEntry
     [YamlField(["DisableBitflag0", "Field5"])] public string? DisableBitflag0 { get; set; }
     [YamlField(["DisableBitflag1", "Field6"])] public string? DisableBitflag1 { get; set; }
     [YamlField(["DisableBitflag2", "Field7"])] public string? DisableBitflag2 { get; set; }
-    [YamlField(["AvailableOnDay0", "Field8"])] public bool[]? AvailableOnDay0 { get; set; }
-    [YamlField(["AvailableOnDay1", "Field9"])] public bool[]? AvailableOnDay1 { get; set; }
+    [YamlField(["AvailableOnDay", "Field8"])] public bool[]? AvailableOnDay { get; set; }
+    [YamlField(["AvailableOnNight", "Field9"])] public bool[]? AvailableOnNight { get; set; }
     
     public override void Print()
     {
@@ -45,8 +45,8 @@ public class NpcExist : BaseArcTableEntry
         if (DisableBitflag0 != null) Log.Debug($"DISABLE FLAG[0]: {DisableBitflag0}");
         if (DisableBitflag1 != null) Log.Debug($"DISABLE FLAG[1]: {DisableBitflag1}");
         if (DisableBitflag2 != null) Log.Debug($"DISABLE FLAG[2]: {DisableBitflag2}");
-        if (AvailableOnDay0 != null) Log.Debug($"AVAILABLE[0]: {AvailableOnDay0.AsCalendar()}");
-        if (AvailableOnDay1 != null) Log.Debug($"AVAILABLE[1]: {AvailableOnDay1.AsCalendar()}");
+        if (AvailableOnDay != null) Log.Debug($"AVAILABLE DAY: {AvailableOnDay.AsCalendar()}");
+        if (AvailableOnNight != null) Log.Debug($"AVAILABLE NIGHT: {AvailableOnNight.AsCalendar()}");
     }
 
     public override int SizeOf() => 0x3ce;

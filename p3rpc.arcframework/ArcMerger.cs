@@ -76,7 +76,7 @@ public class ArcMerger : ModuleBase<ArcContext>
                     if (factory.TryReplace(k, out var model))
                     {
                         using var writer = new UnmanagedMemoryStream(buf->AllocatorInstance, buf->ArrayNum, buf->ArrayNum, FileAccess.Write);
-                        writer.Seek(startOf + factory.SizeOf() * k, SeekOrigin.Begin);
+                        writer.Seek(startOf + sizeof(short) + factory.SizeOf() * k, SeekOrigin.Begin);
                         Log.Debug($"REPLACE {pHeader->Name}[{k}]");
                         model.Write(writer);
                     }

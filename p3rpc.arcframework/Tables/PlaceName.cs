@@ -13,9 +13,9 @@ public class PlaceNameFactory : BaseArcTableFactory<PlaceName>
             Minor = reader.ReadInt16(),
             Sub = reader.ReadInt16(),
             AccessFlag = reader.ReadFbdString(buf),
-            Field30 = reader.ReadInt16(),
-            Field32 = reader.ReadInt16(),
-            Field34 = reader.ReadInt16(),
+            ShowFloorNo = reader.ReadInt16(),
+            FloorNo = reader.ReadInt16(),
+            MinimapPlace = reader.ReadInt16(),
         };
     }
 }
@@ -27,9 +27,9 @@ public class PlaceName : BaseArcTableEntry
     [YamlField(["Minor", "Field2"])] public short? Minor { get; set; }
     [YamlField(["Sub", "Field3"])] public short? Sub { get; set; }
     [YamlField(["AccessFlag", "Field4"])] public string? AccessFlag { get; set; }
-    [YamlField(["Field30", "Field5"])] public short? Field30 { get; set; }
-    [YamlField(["Field32", "Field6"])] public short? Field32 { get; set; }
-    [YamlField(["Field34", "Field7"])] public short? Field34 { get; set; }
+    [YamlField(["ShowFloorNo", "Field5"])] public short? ShowFloorNo { get; set; }
+    [YamlField(["FloorNo", "Field6"])] public short? FloorNo { get; set; }
+    [YamlField(["MinimapPlace", "Field7"])] public short? MinimapPlace { get; set; }
     
     public override void Print()
     {
@@ -38,9 +38,13 @@ public class PlaceName : BaseArcTableEntry
         if (Minor.HasValue) Log.Debug($"MINOR ID: {Minor.Value}");
         if (Sub.HasValue) Log.Debug($"SUB ID: {Sub.Value}");
         if (AccessFlag != null) Log.Debug($"WHICH FLAG: {AccessFlag}");
-        if (Field30.HasValue) Log.Debug($"FIELD30: {Field30.Value}");
-        if (Field32.HasValue) Log.Debug($"FIELD32: {Field32.Value}");
-        if (Field34.HasValue) Log.Debug($"FIELD34: {Field34.Value}");
+        if (ShowFloorNo.HasValue) Log.Debug($"FIELD30: {ShowFloorNo.Value}");
+        if (FloorNo.HasValue) Log.Debug($"FIELD32: {FloorNo.Value}");
+        // 0: School, 1: Base, 2: Mall, 3: Club, 4: Station Plaza
+        // 5: Back Street, 6: Station, 7: Strip Mall, 8: Shrine, 9: Beach
+        // 10: Forest, 11: Inn, 12: Hot Springs, 13: Tartarus, 14: Monorail
+        // 15: Hotel, 16: Bridge, 17: Military Base
+        if (MinimapPlace.HasValue) Log.Debug($"MINIMAP PLACE: {MinimapPlace.Value}");
     }
 
     public override int SizeOf() => 0x36;
