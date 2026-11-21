@@ -2,6 +2,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using p3rpc.arcframework.Tables;
+using riri.arcframework.Interfaces;
 using riri.modutils.StateManagement;
 using RyoTune.Reloaded;
 using UE.Toolkit.Core.Types.Unreal.UE5_4_4;
@@ -21,6 +22,11 @@ public class ArcMerger : ModuleBase<ArcContext>
             {
                 Log.Debug($"Loaded {x.Name} @ 0x{(nint)x.Self:x}");
                 var arc = x.Self->ToManaged(Context.UnrealFactory);
+                var api = MustGetModule<ArcRegistry>();
+                // Resize ahead of time if adding new entries
+                var buf = new TArrayList<byte>(arc.mBuffer_, Context.UnrealMemory);
+                if (buf.Count + api.GetTotalAddedEntrySize() > buf.ArrayMax)
+                    buf.ResizeTo(buf.Count + api.GetTotalAddedEntrySize());
                 ReadArc(x.Name, arc.mBuffer_);
             }
         });
@@ -38,8 +44,8 @@ public class ArcMerger : ModuleBase<ArcContext>
         api.RegisterFactory("SpNpcDataTable_FUKABORI", new FukaboriFactory());
         api.RegisterFactory("SpNpcDataTable_RYOSEIKATSU", new RyoseikatsuFactory());
         api.RegisterFactory("SpNpcDataTable_BENKYOUKAI", new BenkyoukaiFactory());
-        // api.RegisterFactory("FldShortcutIndivTable.fbd", typeof(ShortcutIndiv), ShortcutIndiv.FromStream, ShortcutIndivConverter.Instance);
-        // api.RegisterFactory("FldShortcutListTable.fbd", typeof(Shortcut), Shortcut.FromStream, ShortcutConverter.Instance);
+        api.RegisterFactory("FldShortcutIndivTable", new ShortcutIndivFactory());
+        api.RegisterFactory("FldShortcutListTable", new ShortcutFactory());
         // api.RegisterFactory("FldKfevShortcutTable.fbd", typeof(KfeShortcut), KfeShortcut.FromStream, KfeShortcutConverter.Instance);
         api.RegisterFactory("FldPlaceNameTable", new PlaceNameFactory());
         
@@ -50,7 +56,7 @@ public class ArcMerger : ModuleBase<ArcContext>
 
     private unsafe void ReadArc(string filename, TArray<byte>* buf)
     {
-        using var reader = new BinaryReader(new UnmanagedMemoryStream(buf->AllocatorInstance, buf->ArrayNum, buf->ArrayNum, FileAccess.Read));
+        using var reader = new BinaryReader(CreateStream(buf, FileAccess.Read));
         var api = MustGetModule<ArcRegistry>();
         var fileCount = reader.ReadInt32();
         Log.Debug($"\t{filename}: {fileCount} files");
@@ -73,18 +79,47 @@ public class ArcMerger : ModuleBase<ArcContext>
                 var entryCount = reader.ReadInt16();
                 for (var k = 0; k < entryCount; k++)
                 {
-                    if (factory.TryReplace(k, out var model))
-                    {
-                        using var writer = new UnmanagedMemoryStream(buf->AllocatorInstance, buf->ArrayNum, buf->ArrayNum, FileAccess.Write);
-                        writer.Seek(startOf + sizeof(short) + factory.SizeOf() * k, SeekOrigin.Begin);
-                        Log.Debug($"REPLACE {pHeader->Name}[{k}]");
-                        model.Write(writer);
-                    }
+                    if (!factory.TryReplace(k, out var model)) continue;
+                    using var replaceWriter = CreateStream(buf, FileAccess.Write);
+                    replaceWriter.Seek(startOf + sizeof(short) + factory.SizeOf() * k, SeekOrigin.Begin);
+                    Log.Debug($"REPLACE {pHeader->Name}[{k}]");
+                    model.Write(replaceWriter);
                 }
-                reader.BaseStream.Seek(startOf + pHeader->Size, SeekOrigin.Begin);
-            }   
+                var addEntries = factory.GetAddEntries();
+                if (addEntries.Count == 0)
+                {
+                    reader.BaseStream.Seek(startOf + pHeader->Size, SeekOrigin.Begin);
+                    continue;
+                }
+                var oldEnd = GetEntryOffset(factory, startOf, entryCount);
+                var newEnd = GetEntryOffset(factory, startOf, (short)(entryCount + addEntries.Count));
+                var sizeDelta = addEntries.Count * factory.SizeOf();
+                *(int*)(buf->AllocatorInstance + startOf - 4) += sizeDelta; // Increase table size
+                *(short*)(buf->AllocatorInstance + startOf) += (short)addEntries.Count; // Increase entry count
+                buf->ArrayNum += sizeDelta;
+                NativeMemory.Copy( // Shift rest of file forward
+                    buf->AllocatorInstance + oldEnd,
+                    buf->AllocatorInstance + newEnd,
+                    (nuint)(buf->ArrayMax - newEnd)
+                ); // Clear unwritten area
+                NativeMemory.Clear(buf->AllocatorInstance + oldEnd, (nuint)(newEnd - oldEnd));
+                foreach (var (j, entry) in addEntries.Select((x, i) => (i, x)))
+                {
+                    using var addWriter = CreateStream(buf, FileAccess.Write);
+                    addWriter.Seek(startOf + sizeof(short) + factory.SizeOf() * (entryCount + j), SeekOrigin.Begin);
+                    Log.Debug($"ADD {pHeader->Name}[{entryCount + j}]");
+                    entry.Write(addWriter);
+                }
+                reader.BaseStream.Seek(startOf + pHeader->Size + sizeDelta, SeekOrigin.Begin);
+            }
         }
     }
+
+    private unsafe UnmanagedMemoryStream CreateStream(TArray<byte>* buf, FileAccess access) =>
+        new(buf->AllocatorInstance, buf->ArrayMax, buf->ArrayMax, access);
+
+    private long GetEntryOffset(IArcTableFactory factory, long startOf, short count)
+        => startOf + sizeof(short) + factory.SizeOf() * count;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 0x24)]

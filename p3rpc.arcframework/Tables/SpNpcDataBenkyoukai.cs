@@ -19,9 +19,9 @@ public class BenkyoukaiFactory : BaseArcTableFactory<Benkyoukai>
 
 public class Benkyoukai : BaseArcTableEntry 
 {
-    [YamlField(["Major", "Field0"])] public short? Major { get; set; }
-    [YamlField(["Minor", "Field1"])] public short? Minor { get; set; }
-    [YamlField(["Sub", "Field2"])] public short? Sub { get; set; }
+    [YamlField(["MajorId", "Field0"])] public short? Major { get; set; }
+    [YamlField(["MinorId", "Field1"])] public short? Minor { get; set; }
+    [YamlField(["SubId", "Field2"])] public short? Sub { get; set; }
     [YamlField(["StudyFlag", "Field3"])] public string? StudyFlag { get; set; }
     [YamlField(["AvailableOnDay", "Field4"])] public bool[]? AvailableOnDay { get; set; }
     
@@ -30,7 +30,7 @@ public class Benkyoukai : BaseArcTableEntry
         if (Major.HasValue) Log.Debug($"MAJOR ID: {Major.Value}");
         if (Minor.HasValue) Log.Debug($"MINOR ID: {Minor.Value}");
         if (Sub.HasValue) Log.Debug($"SUB ID: {Sub.Value}");
-        if (StudyFlag != null) Log.Debug($"WHICH FLAG: {StudyFlag}");
+        if (StudyFlag != null) Log.Debug($"STUDY FLAG: {StudyFlag}");
         if (AvailableOnDay != null) Log.Debug($"AVAILABLE: {AvailableOnDay.AsCalendar()}");
     }
 

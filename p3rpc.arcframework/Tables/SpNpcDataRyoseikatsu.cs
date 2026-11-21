@@ -22,9 +22,9 @@ public class RyoseikatsuFactory : BaseArcTableFactory<Ryoseikatsu>
 
 public class Ryoseikatsu : BaseArcTableEntry 
 {
-    [YamlField(["Major", "Field0"])] public short? Major { get; set; }
-    [YamlField(["Minor", "Field1"])] public short? Minor { get; set; }
-    [YamlField(["Sub", "Field2"])] public short? Sub { get; set; }
+    [YamlField(["MajorId", "Field0"])] public short? Major { get; set; }
+    [YamlField(["MinorId", "Field1"])] public short? Minor { get; set; }
+    [YamlField(["SubId", "Field2"])] public short? Sub { get; set; }
     [YamlField(["WhichFlag", "Field3"])] public string? WhichFlag { get; set; }
     [YamlField(["UnkFlag", "Field4"])] public string? UnkFlag { get; set; }
     [YamlField(["DormAFlag", "Field5"])] public string? DormAFlag { get; set; }

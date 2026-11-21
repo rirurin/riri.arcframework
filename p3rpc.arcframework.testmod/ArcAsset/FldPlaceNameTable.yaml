@@ -3,3 +3,21 @@
   ShowFloorNo: 1
   FloorNo: 67
   MinimapPlace: 6
++1:
+  TableId: 6
+  MajorId: 140
+  MinorId: 100
+  SubId: 0
+  AccessFlag: ""
+  ShowFloorNo: 0
+  FloorNo: -1
+  MinimapPlace: 5
++2:
+  TableId: 6
+  MajorId: 140
+  MinorId: 101
+  SubId: 0
+  AccessFlag: ""
+  ShowFloorNo: 1
+  FloorNo: 67
+  MinimapPlace: 17

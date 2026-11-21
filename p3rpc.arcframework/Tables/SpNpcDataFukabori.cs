@@ -20,9 +20,9 @@ public class FukaboriFactory : BaseArcTableFactory<Fukabori>
 
 public class Fukabori : BaseArcTableEntry 
 {
-    [YamlField(["Major", "Field0"])] public short? Major { get; set; }
-    [YamlField(["Minor", "Field1"])] public short? Minor { get; set; }
-    [YamlField(["Sub", "Field2"])] public short? Sub { get; set; }
+    [YamlField(["MajorId", "Field0"])] public short? Major { get; set; }
+    [YamlField(["MinorId", "Field1"])] public short? Minor { get; set; }
+    [YamlField(["SubId", "Field2"])] public short? Sub { get; set; }
     [YamlField(["FukaboriFlag", "Field3"])] public string? FukaboriFlag { get; set; }
     [YamlField(["LockFlag", "Field4"])] public string? LockFlag { get; set; }
     [YamlField(["AvailableOnDay", "Field5"])] public bool[]? AvailableOnDay { get; set; }

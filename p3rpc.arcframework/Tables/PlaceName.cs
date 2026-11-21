@@ -23,9 +23,9 @@ public class PlaceNameFactory : BaseArcTableFactory<PlaceName>
 public class PlaceName : BaseArcTableEntry 
 {
     [YamlField(["TableId", "Field0"])] public short? TableId { get; set; }
-    [YamlField(["Major", "Field1"])] public short? Major { get; set; }
-    [YamlField(["Minor", "Field2"])] public short? Minor { get; set; }
-    [YamlField(["Sub", "Field3"])] public short? Sub { get; set; }
+    [YamlField(["MajorId", "Field1"])] public short? Major { get; set; }
+    [YamlField(["MinorId", "Field2"])] public short? Minor { get; set; }
+    [YamlField(["SubId", "Field3"])] public short? Sub { get; set; }
     [YamlField(["AccessFlag", "Field4"])] public string? AccessFlag { get; set; }
     [YamlField(["ShowFloorNo", "Field5"])] public short? ShowFloorNo { get; set; }
     [YamlField(["FloorNo", "Field6"])] public short? FloorNo { get; set; }
@@ -37,9 +37,9 @@ public class PlaceName : BaseArcTableEntry
         if (Major.HasValue) Log.Debug($"MAJOR ID: {Major.Value}");
         if (Minor.HasValue) Log.Debug($"MINOR ID: {Minor.Value}");
         if (Sub.HasValue) Log.Debug($"SUB ID: {Sub.Value}");
-        if (AccessFlag != null) Log.Debug($"WHICH FLAG: {AccessFlag}");
-        if (ShowFloorNo.HasValue) Log.Debug($"FIELD30: {ShowFloorNo.Value}");
-        if (FloorNo.HasValue) Log.Debug($"FIELD32: {FloorNo.Value}");
+        if (AccessFlag != null) Log.Debug($"ACCESS FLAG: {AccessFlag}");
+        if (ShowFloorNo.HasValue) Log.Debug($"SHOW FLOOR NO: {ShowFloorNo.Value}");
+        if (FloorNo.HasValue) Log.Debug($"FLOOR NO: {FloorNo.Value}");
         // 0: School, 1: Base, 2: Mall, 3: Club, 4: Station Plaza
         // 5: Back Street, 6: Station, 7: Strip Mall, 8: Shrine, 9: Beach
         // 10: Forest, 11: Inn, 12: Hot Springs, 13: Tartarus, 14: Monorail

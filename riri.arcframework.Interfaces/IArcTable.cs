@@ -29,6 +29,7 @@ public interface IArcTableFactory
     public bool HasEntries();
     public int SizeOf();
     public bool TryReplace(int index, [NotNullWhen(true)] out IArcTableEntry? entry);
+    public List<IArcTableEntry> GetAddEntries();
 }
 
 public interface IArcTableEntry

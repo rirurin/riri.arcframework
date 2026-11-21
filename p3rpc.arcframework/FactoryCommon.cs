@@ -40,15 +40,15 @@ public class FactoryEntries<TModel> where TModel: IArcTableEntry
     
     private TModel? GetEntry(string entryIndex, Func<TModel> ctor)
     {
+        if (entryIndex.StartsWith(Constants.ADD_ENTRY))
+        {
+            _addEntries.Add(ctor());
+            return _addEntries.Last();
+        }
         if (int.TryParse(entryIndex, out var replaceIndex))
         {
             _replaceEntries.TryAdd(replaceIndex, ctor());
             return _replaceEntries[replaceIndex];
-        }
-        if (entryIndex == Constants.ADD_ENTRY)
-        {
-            _addEntries.Add(ctor());
-            return _addEntries.Last();
         }
         Log.Warning($"Invalid array index \"{entryIndex}\", expected either a number or a \"+\" to add a new entry");
         return default;
@@ -97,6 +97,8 @@ public class FactoryEntries<TModel> where TModel: IArcTableEntry
         if (_replaceEntries.TryGetValue(index, out var entryCast)) entry = entryCast;
         return entry != null;
     }
+
+    public List<IArcTableEntry> GetAddEntries() => _addEntries.Select(x => (IArcTableEntry)x).ToList();
 }
 
 public abstract class BaseArcTableFactory<TModel> : IArcTableFactory where TModel: IArcTableEntry, new()
@@ -119,6 +121,8 @@ public abstract class BaseArcTableFactory<TModel> : IArcTableFactory where TMode
 
     public bool TryReplace(int index, [NotNullWhen(true)] out IArcTableEntry? entry) 
         => _entries.TryReplace(index, out entry);
+
+    public List<IArcTableEntry> GetAddEntries() => _entries.GetAddEntries();
 }
 
 public class PropertySetters
@@ -156,7 +160,7 @@ public class PropertySetters
         _writePropertyToBinary[typeof(string)] = (prop, model, writer) =>
         {
             var value = (string?)prop.GetMethod!.Invoke(model, []);
-            var strlen = prop.GetCustomAttribute<YamlFieldAttribute>()?.StringLength ?? 40;
+            var strlen = prop.GetCustomAttribute<YamlFieldAttribute>()?.Length ?? 40;
             if (value != null) writer.WriteFbdString(value, strlen);
             else writer.Seek(strlen, SeekOrigin.Current);
         };
@@ -178,6 +182,25 @@ public class PropertySetters
             if (value != null) writer.WriteBoolArray(value);
             else writer.Seek(365, SeekOrigin.Current);
         };
+        
+        _modelPropertySetters[typeof(short[])] = (prop, model, node) =>
+        {
+            var arrNode = node.Cast<YamlSequenceNode>() ?? throw new Exception("Excepted a sequence");
+            var array = arrNode.Children.Select(x =>
+            {
+                if (!short.TryParse(x.Cast<YamlScalarNode>()?.Value, out var value))
+                    throw new Exception("Excepted a number");
+                return value;
+            }).ToArray();
+            prop.SetMethod!.Invoke(model, [array]);
+        };
+        _writePropertyToBinary[typeof(short[])] = (prop, model, writer) =>
+        {
+            var value = (short[]?)prop.GetMethod!.Invoke(model, []);
+            var arrLen = prop.GetCustomAttribute<YamlFieldAttribute>()?.Length ?? 12;
+            if (value != null) writer.WriteInt16Array(value, arrLen);
+            else writer.Seek(sizeof(short) * arrLen, SeekOrigin.Current);
+        };
     }
 }
 
@@ -195,8 +218,8 @@ public abstract class BaseArcTableEntry : IArcTableEntry
     public abstract int SizeOf();
 }
 
-public class YamlFieldAttribute(string[] names, int stringLength = 40) : Attribute
+public class YamlFieldAttribute(string[] names, int length = 40) : Attribute
 {
     public string[] Names { get; } = names;
-    public int StringLength { get; } = stringLength;
+    public int Length { get; } = length;
 }

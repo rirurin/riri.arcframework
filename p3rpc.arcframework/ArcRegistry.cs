@@ -49,6 +49,15 @@ public class ArcRegistry : ModuleBase<ArcContext>, IArcTableRegister
         return result != null;
     }
 
+    public int GetTotalAddedEntrySize()
+    {
+        return FactoryByFilename
+            .Select(x => x.Value.GetAddEntries().Count * x.Value.SizeOf())
+            .Concat(FactoryByFilePattern 
+                .Select(x => x.Item2.GetAddEntries().Count * x.Item2.SizeOf()))
+            .Sum();
+    }
+
     public override void OnModLoaderInitialized()
     {
         base.OnModLoaderInitialized();

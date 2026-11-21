@@ -28,6 +28,15 @@ public static class Extensions
             self.BaseStream.ReadExactly(buf, 0, maxLen);
             return buf.Select(x => x != 0).ToArray();
         }
+
+        public short[] ReadInt16Array(byte[]? pBuf, int maxLen = 12)
+        {
+            var buf = pBuf ?? new byte[maxLen];
+            self.BaseStream.ReadExactly(buf, 0, maxLen * sizeof(short));
+            var res = new short[(buf.Length + 1) >> 1];
+            Buffer.BlockCopy(buf, 0, res, 0, buf.Length);
+            return res;
+        }
     }
 
     extension(BinaryWriter self)
@@ -41,6 +50,13 @@ public static class Extensions
 
         public void WriteBoolArray(bool[] arr, int maxLen = 365)
             => self.Write(arr.Select(x => x ? (byte)1 : (byte)0).ToArray());
+
+        public void WriteInt16Array(short[] arr, int maxLen = 12)
+        {
+            var buf = new byte[arr.Length << 1];
+            Buffer.BlockCopy(arr, 0, buf, 0, arr.Length << 1);
+            self.Write(buf);
+        }
     }
 
     public static readonly int[] DaysPerMonth =

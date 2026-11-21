@@ -15,12 +15,14 @@ public class ArcContext : RyoTuneContext
     public IReloadedHooks Hooks { get; }
     public IUnrealObjects UnrealObjects { get; }
     public IUnrealFactory UnrealFactory { get; }
+    public IUnrealMemory UnrealMemory { get; }
     
     public ArcContext(IModConfig modConfig, IModLoader modLoader, ILogger log, IConfigurable userConfig, IMod mod, 
         IReloadedHooks hooks) : base(modConfig, modLoader, log, userConfig, mod, null, null)
     {
         UnrealObjects = YamlScans.GetDependency<IUnrealObjects>();
         UnrealFactory = YamlScans.GetDependency<IUnrealFactory>();
+        UnrealMemory = YamlScans.GetDependency<IUnrealMemory>();
         Hooks = hooks;
         Log.LogLevel = Config.LogLevel;
     }
